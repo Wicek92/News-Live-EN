@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Infos en direct</title>
+  <style>
+    body { margin: 0; background: #000; color: #fff; font-family: sans-serif; }
+    iframe { display: block; width: 100%; aspect-ratio: 16/9; max-height: 80vh; border: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; }
+    button { flex: 1 1 140px; padding: 16px; font-size: 1rem; border: 0; border-radius: 8px; background: #333; color: #fff; }
+    button.actif { background: #c00; }
+  </style>
+</head>
+<body>
+  <iframe id="lecteur" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+  <nav id="menu"></nav>
+  <script>
+    // Pour ajouter un lien : une ligne { nom, id }. L'id est ce qui suit "v=" (jusqu'au "&").
+    const videos = [
+      { nom: "France 24", id: "HvZt-nh9sGg" },
+      { nom: "Euronews", id: "pykpO5kQJ98" },
+      { nom: "DW", id: "LuKwFajn37U" },
+      { nom: "Sky News", id: "53SxFKpbKDE" },
+    ];
+
+    const lecteur = document.getElementById("lecteur");
+    const menu = document.getElementById("menu");
+
+    videos.forEach((video, i) => {
+      const bouton = document.createElement("button");
+      bouton.textContent = video.nom;
+      bouton.onclick = () => {
+        const sep = video.id.includes("?") ? "&" : "?";
+        lecteur.src = "https://www.youtube.com/embed/" + video.id + sep + "autoplay=1";
+        lecteur.title = video.nom;
+        menu.querySelectorAll("button").forEach(b => b.classList.toggle("actif", b === bouton));
+      };
+      menu.appendChild(bouton);
+      if (i === 0) bouton.click();
+    });
+  </script>
+</body>
+</html>
